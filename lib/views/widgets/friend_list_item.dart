@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:golpo/models/user_model.dart';
+import 'package:golpo/routes/app_routes.dart';
 import 'package:golpo/theme/app_theme.dart';
+import 'package:golpo/views/chat_view.dart';
 
 class FriendListItem extends StatelessWidget {
   final UserModel friend;
@@ -18,11 +21,15 @@ class FriendListItem extends StatelessWidget {
     required this.onBlock,
   }) : super(key: key);
 
+  void _openChat() {
+    Get.toNamed(AppRoutes.chat, arguments: friend);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
       child: InkWell(
-        onTap: onTap,
+        onTap: _openChat,
         borderRadius: BorderRadius.circular(16.0),
         child: Padding(
           padding: EdgeInsets.all(16),
@@ -46,7 +53,6 @@ class FriendListItem extends StatelessWidget {
                           )
                         : _builderDefaultAvatar(),
                   ),
-
                   if (friend.isOnline)
                     Positioned(
                       bottom: 0,
@@ -101,7 +107,7 @@ class FriendListItem extends StatelessWidget {
                 onSelected: (value) {
                   switch (value) {
                     case 'message':
-                      onTap();
+                      _openChat();
                       break;
                     case 'remove':
                       onRemove();

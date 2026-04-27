@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_navigation/get_navigation.dart';
-import 'package:get/state_manager.dart';
+import 'package:get/get.dart';
 import 'package:golpo/controllers/users_list_controller.dart';
 import 'package:golpo/models/user_model.dart';
 import 'package:golpo/theme/app_theme.dart';
@@ -39,47 +38,21 @@ class UserListItem extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
+                    fontSize: 20,
                   ),
                 ),
               ),
               SizedBox(width: 16),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      user.displayName,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+                child: Text(
+                  user.displayName,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-              Column(
-                children: [
-                  _buildActionButton(relationshipStatus),
-                  if (relationshipStatus ==
-                      UserRelationshipStatus.friendRequestReceived) ...[
-                    SizedBox(height: 4),
-                    OutlinedButton.icon(
-                      onPressed: () => controller.declineFriendRequest(user),
-                      label: Text("Decline", style: TextStyle(fontSize: 10)),
-                      icon: Icon(Icons.close, size: 14),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppTheme.errorColor,
-                        side: BorderSide(color: Colors.redAccent),
-                        padding: EdgeInsets.symmetric(
-                          vertical: 8,
-                          horizontal: 4,
-                        ),
-                        minimumSize: Size(0, 24),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
+              _buildActionButton(relationshipStatus),
             ],
           ),
         ),
@@ -92,20 +65,31 @@ class UserListItem extends StatelessWidget {
       case UserRelationshipStatus.none:
         return ElevatedButton.icon(
           onPressed: () => controller.handleRelationshipAction(user),
-          icon: Icon(controller.getRelationshipButtonIcon(relationshipStatus)),
-          label: Text(controller.getRelationshipButtonText(relationshipStatus)),
+          icon: Icon(
+            controller.getRelationshipButtonIcon(relationshipStatus),
+            size: 16,
+          ),
+          label: Text(
+            controller.getRelationshipButtonText(relationshipStatus),
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
           style: ElevatedButton.styleFrom(
             backgroundColor: controller.getRelationshipButtonColor(
               relationshipStatus,
             ),
             foregroundColor: Colors.white,
-            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-            minimumSize: Size(0, 32),
+            padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+            minimumSize: Size(110, 38),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+            elevation: 0,
           ),
         );
 
       case UserRelationshipStatus.friendRequestSent:
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
               padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
@@ -113,7 +97,7 @@ class UserListItem extends StatelessWidget {
                 color: controller
                     .getRelationshipButtonColor(relationshipStatus)
                     .withOpacity(0.1),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: controller.getRelationshipButtonColor(
                     relationshipStatus,
@@ -143,34 +127,70 @@ class UserListItem extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 8),
+            SizedBox(height: 6),
             ElevatedButton.icon(
               onPressed: () => _showCancelRequestDialog(),
-              icon: Icon(Icons.cancel_outlined, size: 14),
-              label: Text("Cancel", style: TextStyle(fontSize: 10)),
+              icon: Icon(Icons.cancel_outlined, size: 16),
+              label: Text(
+                'Cancel',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.redAccent,
-                side: BorderSide(color: Colors.redAccent),
-                padding: EdgeInsets.symmetric(vertical: 15, horizontal: 12),
-                minimumSize: Size(0, 24),
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+                minimumSize: Size(110, 38),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                elevation: 0,
               ),
             ),
           ],
         );
 
       case UserRelationshipStatus.friendRequestReceived:
-        return ElevatedButton.icon(
-          onPressed: () => controller.handleRelationshipAction(user),
-          icon: Icon(controller.getRelationshipButtonIcon(relationshipStatus)),
-          label: Text(controller.getRelationshipButtonText(relationshipStatus)),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: controller.getRelationshipButtonColor(
-              relationshipStatus,
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            ElevatedButton.icon(
+              onPressed: () => controller.handleRelationshipAction(user),
+              icon: Icon(Icons.check, size: 16),
+              label: Text(
+                controller.getRelationshipButtonText(relationshipStatus),
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+                minimumSize: Size(110, 38),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                elevation: 0,
+              ),
             ),
-            foregroundColor: Colors.white,
-            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-            minimumSize: Size(0, 32),
-          ),
+            SizedBox(height: 6),
+            ElevatedButton.icon(
+              onPressed: () => controller.declineFriendRequest(user),
+              icon: Icon(Icons.close, size: 16),
+              label: Text(
+                'Decline',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.redAccent,
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+                minimumSize: Size(110, 38),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                elevation: 0,
+              ),
+            ),
+          ],
         );
 
       case UserRelationshipStatus.blocked:
@@ -179,7 +199,7 @@ class UserListItem extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppTheme.errorColor.withOpacity(0.1),
             border: Border.all(color: AppTheme.errorColor),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -187,7 +207,7 @@ class UserListItem extends StatelessWidget {
               Icon(Icons.block, color: AppTheme.errorColor, size: 16),
               SizedBox(width: 4),
               Text(
-                "Blocked",
+                'Blocked',
                 style: TextStyle(
                   color: AppTheme.errorColor,
                   fontWeight: FontWeight.w600,

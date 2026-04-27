@@ -12,6 +12,7 @@ import 'package:get/get.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:golpo/views/auth/forgot_password_view.dart';
 import 'package:golpo/views/auth/login_splash.dart';
+import 'package:golpo/views/chat_view.dart';
 import 'package:golpo/views/find_people_view.dart';
 import 'package:golpo/views/friend_requests_view.dart';
 import 'package:golpo/views/friends_view.dart';
@@ -57,13 +58,12 @@ class AppPages {
         Get.put(ProfileController());
       }),
     ),
-    // GetPage(
-    //   name: AppRoutes.chat,
-    //   page: () => const ChatView(),
-    //   binding: BindingsBuilder(() {
-    //     Get.put(ChatController());
-    //   }),
-    // ),
+    GetPage(
+      name: AppRoutes.chat,
+      page: () => ChatView(
+        friend: Get.arguments,
+      ), // get the friend passed via arguments
+    ),
     GetPage(
       name: AppRoutes.usersList,
       page: () => FindPeopleView(),

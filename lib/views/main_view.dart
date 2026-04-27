@@ -6,6 +6,7 @@ import 'package:golpo/views/find_people_view.dart';
 import 'package:golpo/views/friends_view.dart';
 import 'package:golpo/views/home_view.dart';
 import 'package:golpo/views/profile/profile_view.dart';
+import 'package:golpo/views/stories_view.dart';
 
 class MainView extends GetView<MainController> {
   @override
@@ -14,7 +15,13 @@ class MainView extends GetView<MainController> {
       body: PageView(
         controller: controller.pageController,
         onPageChanged: controller.onPageChanged,
-        children: [HomeView(), FriendsView(), FindPeopleView(), ProfileView()],
+        children: [
+          StoriesView(),
+          HomeView(),
+          FriendsView(),
+          FindPeopleView(),
+          ProfileView(),
+        ],
       ),
       bottomNavigationBar: Obx(
         () => BottomNavigationBar(
@@ -25,6 +32,11 @@ class MainView extends GetView<MainController> {
           unselectedItemColor: Colors.grey,
           elevation: 8,
           items: [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.auto_stories_outlined),
+              activeIcon: Icon(Icons.auto_stories),
+              label: 'Stories',
+            ),
             BottomNavigationBarItem(
               icon: _buildIconWithBadge(
                 Icons.chat_outlined,
